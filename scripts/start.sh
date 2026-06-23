@@ -6,6 +6,6 @@ if [ -f $APP_DIR/.env ]; then
   export $(cat $APP_DIR/.env | xargs)
 fi
 
-JAR=$(ls $APP_DIR/*.jar | head -n 1)
+JAR=$(ls $APP_DIR/*.jar | grep -v plain | head -n 1)
 echo "Starting application: $JAR"
 nohup java -jar $JAR > $APP_DIR/app.log 2>&1 &
